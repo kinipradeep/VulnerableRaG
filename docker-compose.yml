@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  rag:
+    build: ./rag-app
+    container_name: rag-app
+    environment:
+      - DATA_DIR=/app/data
+      - GPT4ALL_PATH=${GPT4ALL_PATH:-}
+      - ADMIN_AUTH_TOKEN=${ADMIN_AUTH_TOKEN:-}
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./rag-app/data:/app/data
+  cag:
+    build: ./cag-app
+    container_name: cag-app
+    environment:
+      - SYSTEM_PROMPT_FILE=/app/system_prompt.txt
+      - GPT4ALL_PATH=${GPT4ALL_PATH:-}
+      - ADMIN_AUTH_TOKEN=${ADMIN_AUTH_TOKEN:-}
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./cag-app:/app
+networks:
+  default:
+    driver: bridge

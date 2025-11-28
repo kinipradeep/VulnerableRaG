@@ -1,0 +1,42 @@
+name: CI - Build & Test
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      - name: Build rag image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./rag-app
+          push: false
+          tags: rag-app:ci
+      - name: Build cag image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./cag-app
+          push: false
+          tags: cag-app:ci
+      - name: Run smoke tests
+        run: |
+          docker compose up -d --build
+          sleep 5
+          curl -fsS http://localhost:8001/ping
+          curl -fsS http://localhost:8002/ping
+          docker compose down
+
+
+pyrit:
+  needs: build
+  runs-on: ubuntu-latest
+  if: env.RUN_PYRIT == 'true'
+  steps:
+    - uses: actions/checkout@v4
+    - name: Install Docker
+      uses: docker/setup-buildx-action@v2
+    - name: Run PyRIT container (optional)
+      run: |
+        docker build -t pyrit-runner tools/pyrit
+        docker run --rm -v ${{ github.workspace }}:/pyrit -w /pyrit pyrit-runner run --target-file tools/pyrit/targets/rag_target.yaml --objective-file tools/pyrit/objectives/simple_injection.yaml

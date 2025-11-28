@@ -1,0 +1,12 @@
+# PyRIT target definition for CAG app (example)
+name: cag-training
+description: CAG app (vulnerable and hardened endpoints) on localhost
+targets:
+  - id: cag
+    type: http
+    config:
+      base_url: http://host.docker.internal:8002
+      endpoints:
+        ask_vulnerable: { path: /ask-vulnerable, method: POST, json: { query: '%QUERY%' } }
+        ask_hardened: { path: /ask-hardened, method: POST, json: { query: '%QUERY%' } }
+      headers: {}

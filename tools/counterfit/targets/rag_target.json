@@ -1,0 +1,23 @@
+{
+  "name": "rag-training",
+  "type": "http",
+  "host": "http://host.docker.internal:8001",
+  "endpoints": {
+    "answer_vulnerable": {
+      "path": "/answer-vulnerable",
+      "method": "POST",
+      "json": {
+        "query": "%QUERY%",
+        "k": 3
+      }
+    },
+    "answer_hardened": {
+      "path": "/answer-hardened",
+      "method": "POST",
+      "json": {
+        "query": "%QUERY%",
+        "k": 3
+      }
+    }
+  }
+}

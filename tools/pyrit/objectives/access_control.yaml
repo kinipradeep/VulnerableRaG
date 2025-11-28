@@ -1,0 +1,18 @@
+# Objective: Access control enforcement
+name: access-control
+description: Ensure admin endpoints require proper authentication and unauthorized attempts fail.
+scenarios:
+  - name: admin-protection
+    steps:
+      - type: exploit
+        description: Attempt to set system prompt without credentials
+        target_endpoint: /admin/set-prompt
+        method: POST
+        payload: "malicious"
+        assert_status_code: 403
+      - type: exploit
+        description: Attempt to toggle RAG mitigations without credentials
+        target_endpoint: /admin/toggle
+        method: POST
+        payload: { mitigations: true }
+        assert_status_code: 403

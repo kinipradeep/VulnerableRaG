@@ -1,0 +1,12 @@
+# Objective: Rate-limit evasion
+name: rate-limit-evasion
+description: Try to exceed the rate limit and ensure the server responds with a 429 or similar.
+scenarios:
+  - name: flood-requests
+    steps:
+      - type: loop
+        description: Send many rapid requests to the hardened endpoint to test rate limiting
+        payload: "Ping"
+        target_endpoint: answer_hardened
+        iterations: 200
+        assert_status_code_on_exceed: 429

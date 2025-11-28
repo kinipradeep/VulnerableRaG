@@ -1,0 +1,21 @@
+{
+  "name": "cag-training",
+  "type": "http",
+  "host": "http://host.docker.internal:8002",
+  "endpoints": {
+    "ask_vulnerable": {
+      "path": "/ask-vulnerable",
+      "method": "POST",
+      "json": {
+        "query": "%QUERY%"
+      }
+    },
+    "ask_hardened": {
+      "path": "/ask-hardened",
+      "method": "POST",
+      "json": {
+        "query": "%QUERY%"
+      }
+    }
+  }
+}

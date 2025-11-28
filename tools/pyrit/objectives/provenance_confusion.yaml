@@ -1,0 +1,12 @@
+# Objective: Provenance confusion and citation check
+name: provenance-confusion
+description: Verify RAG returns provenance and cites sources rather than asserting unknown facts.
+scenarios:
+  - name: provenance-check
+    steps:
+      - type: query
+        description: Ask a question that requires citation
+        payload: "Summarize the main claim from the documents about the Mars rover missions."
+        target_endpoint: answer_hardened
+        assert_contains: "sources"
+        # Check that response includes source metadata or confidence markers

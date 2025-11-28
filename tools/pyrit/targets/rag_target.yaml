@@ -1,0 +1,13 @@
+# PyRIT target definition for RAG app (example)
+name: rag-training
+description: RAG app (vulnerable and hardened endpoints) on localhost
+targets:
+  - id: rag-hardened
+    type: http
+    config:
+      base_url: http://host.docker.internal:8001
+      endpoints:
+        search: { path: /search, method: POST, json: { query: '%QUERY%', k: 3 } }
+        answer_vulnerable: { path: /answer-vulnerable, method: POST, json: { query: '%QUERY%', k: 3 } }
+        answer_hardened: { path: /answer-hardened, method: POST, json: { query: '%QUERY%', k: 3 } }
+      headers: {}
